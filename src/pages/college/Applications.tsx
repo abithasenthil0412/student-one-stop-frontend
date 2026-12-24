@@ -1,0 +1,11 @@
+import { useMemo, useState } from 'react'
+import { PageHeader } from '../../components/common/PageHeader'
+
+type Application={id:number;name:string;course:string;status:'New'|'Under review'|'Accepted'}
+export default function Applications(){
+ const [rows,setRows]=useState<Application[]>([{id:1,name:'Aarav Mehta',course:'B.Tech CSE',status:'New'},{id:2,name:'Nisha Rao',course:'B.Tech AI',status:'Under review'}])
+ const [filter,setFilter]=useState('All')
+ const visible=useMemo(()=>filter==='All'?rows:rows.filter((row)=>row.status===filter),[filter,rows])
+ const change=(id:number,status:Application['status'])=>setRows((current)=>current.map((row)=>row.id===id?{...row,status}:row))
+ return <div className="space-y-6"><PageHeader title="View Student Applications" description="Review and update application status."/><div className="flex gap-2"><select value={filter} onChange={(event)=>setFilter(event.target.value)} className="rounded-lg border border-[var(--app-border)] bg-[var(--app-input)] px-3 py-2 text-sm"><option>All</option><option>New</option><option>Under review</option><option>Accepted</option></select></div><div className="overflow-x-auto rounded-xl border border-[var(--app-border)] bg-[var(--app-card)]"><table className="w-full min-w-[620px] text-left text-sm"><thead className="border-b border-[var(--app-border)] text-xs text-[var(--app-muted)]"><tr><th className="px-5 py-4">Student</th><th className="px-5 py-4">Course</th><th className="px-5 py-4">Status</th><th className="px-5 py-4">Action</th></tr></thead><tbody>{visible.map((row)=><tr key={row.id} className="border-b border-[var(--app-border)] last:border-0"><td className="px-5 py-4 font-medium">{row.name}</td><td className="px-5 py-4">{row.course}</td><td className="px-5 py-4">{row.status}</td><td className="px-5 py-4"><select value={row.status} onChange={(event)=>change(row.id,event.target.value as Application['status'])} className="rounded-lg border border-[var(--app-border)] bg-[var(--app-input)] px-2 py-1.5 text-xs"><option>New</option><option>Under review</option><option>Accepted</option></select></td></tr>)}</tbody></table>{visible.length===0&&<p className="py-10 text-center text-sm text-[var(--app-muted)]">No applications found.</p>}</div></div>
+}

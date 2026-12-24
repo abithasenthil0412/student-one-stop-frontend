@@ -1,0 +1,219 @@
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-deep: #123C32;
+  --color-brand-forest: #397A60;
+  --color-brand-primary: #246B54;
+  --color-brand-sage: #DCEAE2;
+  --color-brand-ivory: #F5F2E8;
+  --color-brand-gold: #D9A441;
+}
+
+:root {
+  font-family: var(--font-sans);
+  color: #F5F2E8;
+  background: #123C32;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --app-bg: #123C32;
+  --app-sidebar: #123C32;
+  --app-card: #397A60;
+  --app-card-alt: #246B54;
+  --app-accent: #DCEAE2;
+  --app-accent-solid: #397A60;
+  --app-text: #F5F2E8;
+  --app-muted: #DCEAE2;
+  --app-border: rgba(220, 234, 226, 0.18);
+  --app-input: #246B54;
+  --app-hover: rgba(220, 234, 226, 0.10);
+
+  color-scheme: dark;
+}
+
+/* Light theme */
+:root[data-theme='light'] {
+  color: #25332D;
+  background: #F5F2E8;
+
+  --app-bg: #F5F2E8;
+  --app-sidebar: #FFFFFF;
+  --app-card: #FFFFFF;
+  --app-card-alt: #DCEAE2;
+  --app-accent: #397A60;
+  --app-accent-solid: #246B54;
+  --app-text: #25332D;
+  --app-muted: #737D76;
+  --app-border: rgba(37, 51, 45, 0.12);
+  --app-input: #FFFFFF;
+  --app-hover: rgba(57, 122, 96, 0.08);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--app-bg);
+}
+
+.fade-in-section {
+  animation: fade-in 600ms ease-out both;
+}
+
+.slide-up {
+  animation: slide-up 520ms ease-out both;
+}
+
+.gentle-float {
+  animation: gentle-float 5s ease-in-out infinite;
+}
+
+.page-enter {
+  animation: page-enter 420ms ease-out both;
+}
+
+.nav-menu-enter {
+  animation: nav-menu-enter 220ms ease-out both;
+}
+
+.message-enter {
+  animation: message-enter 260ms ease-out both;
+}
+
+.success-enter {
+  animation: success-enter 280ms ease-out both;
+}
+
+.recording-bar {
+  animation: recording-wave 900ms ease-in-out infinite alternate;
+  transform-origin: bottom;
+}
+
+.card-hover {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(57, 122, 96, 0.48);
+  box-shadow: 0 14px 34px rgba(18, 60, 50, 0.10), 0 0 24px rgba(57, 122, 96, 0.10);
+}
+
+.premium-button {
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.premium-button:hover {
+  transform: translateY(-1px) scale(1.015);
+  box-shadow: 0 8px 22px rgba(36, 107, 84, 0.22);
+}
+
+.premium-button:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.focus-green {
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.focus-green:focus,
+.focus-green:focus-within {
+  border-color: #397A60;
+  box-shadow: 0 0 0 3px rgba(57, 122, 96, 0.12);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes nav-menu-enter {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes message-enter {
+  from { opacity: 0; transform: translateY(6px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes success-enter {
+  from { opacity: 0; transform: scale(.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes recording-wave {
+  from { transform: scaleY(.55); }
+  to { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-in-section,
+  .slide-up,
+  .gentle-float,
+  .page-enter,
+  .nav-menu-enter,
+  .message-enter,
+  .success-enter,
+  .recording-bar,
+  .premium-button {
+    animation: none;
+    transition: none;
+  }
+  .card-hover {
+    transition: none;
+  }
+  .card-hover:hover {
+    transform: none;
+  }
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: #246B54;
+  color: #FFFFFF;
+}

@@ -1,0 +1,9 @@
+import { Search } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { PageHeader } from '../../components/common/PageHeader'
+export default function ManageColleges(){
+ const [query,setQuery]=useState('')
+ const [colleges,setColleges]=useState([{id:1,name:'SRM Institute of Science and Technology',location:'Kattankulathur',status:'Verified'},{id:2,name:'Rajalakshmi Engineering College',location:'Thandalam',status:'Waiting'}])
+ const visible=useMemo(()=>colleges.filter((college)=>`${college.name} ${college.location}`.toLowerCase().includes(query.toLowerCase())),[colleges,query])
+ return <div className="space-y-6"><PageHeader title="Manage Colleges" description="Search colleges and update their listed status."/><label className="relative block max-w-md"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--app-muted)]"/><input value={query} onChange={(event)=>setQuery(event.target.value)} placeholder="Search college" className="h-11 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-input)] pl-9 pr-3 text-sm"/></label><div className="grid gap-4 md:grid-cols-2">{visible.map((college)=><article key={college.id} className="rounded-xl border border-[var(--app-border)] bg-[var(--app-card)] p-5"><p className="font-semibold">{college.name}</p><p className="mt-1 text-sm text-[var(--app-muted)]">{college.location}</p><div className="mt-5 flex items-center justify-between"><span className="text-xs text-[var(--app-accent)]">{college.status}</span><button type="button" onClick={()=>setColleges((current)=>current.map((item)=>item.id===college.id?{...item,status:item.status==='Verified'?'Waiting':'Verified'}:item))} className="rounded-lg border border-[var(--app-border)] px-3 py-2 text-xs">{college.status==='Verified'?'Move to waiting':'Mark verified'}</button></div></article>)}</div></div>
+}
