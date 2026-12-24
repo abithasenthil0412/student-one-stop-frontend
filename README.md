@@ -1,13 +1,14 @@
 # Student One Stop
 
-Student One Stop is a frontend education and career planning application for students, colleges and administrators. It helps students understand their skills, explore careers, compare colleges and keep application steps organized.
+**Learn • Discover • Achieve**
 
-This project is a UI prototype. It uses local demo data and browser state only. It does not connect to a backend, database or live AI service.
+Student One Stop is a frontend education and career planning application for students, colleges, and administrators. It helps students understand their skills, explore careers, compare colleges, and keep application steps organized.
+
+This project is a UI prototype. It uses local demo data and browser state only. It does not connect to a backend, database, or live AI service.
 
 ## Main Features
 
-### Public Website
-
+### 1. Public Website
 - Home and platform introduction
 - About and Features pages
 - College search and filters
@@ -15,8 +16,7 @@ This project is a UI prototype. It uses local demo data and browser state only. 
 - Login and forgot-password screens
 - Student and college registration screens
 
-### Student Portal
-
+### 2. Student Portal
 - Student dashboard
 - Personal and academic profile
 - Skill assessment
@@ -28,8 +28,7 @@ This project is a UI prototype. It uses local demo data and browser state only. 
 - Notifications
 - Settings and theme control
 
-### College Portal
-
+### 3. College Portal
 - College dashboard
 - College profile
 - Course management
@@ -39,8 +38,7 @@ This project is a UI prototype. It uses local demo data and browser state only. 
 - Student document verification
 - Admission information and stages
 
-### Admin Portal
-
+### 4. Admin Portal
 - Admin dashboard
 - Student management
 - College management
@@ -89,10 +87,10 @@ src/
   utils/            Brand and utility functions
 ```
 
-## Routes
+## Application Routes
 
 | Area | Example routes |
-| --- | --- |
+|---|---|
 | Public | `/`, `/about`, `/features`, `/explore-colleges`, `/colleges/:collegeId` |
 | Access | `/login`, `/register`, `/register/:role`, `/forgot-password` |
 | Student | `/student`, `/student/profile`, `/student/skill-match`, `/student/ai-counsellor` |
@@ -104,10 +102,24 @@ src/
 
 ## Installation
 
-Requirements:
+### Requirements
 
 - Node.js 20 or newer
 - npm
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/abithasenthil0412/student-one-stop-frontend.git
+```
+
+### Navigate to the Project
+
+```bash
+cd student-one-stop-frontend
+```
+
+### Install Dependencies
 
 ```bash
 npm install
@@ -115,25 +127,31 @@ npm install
 
 ## Run the Project
 
+Start the development server:
+
 ```bash
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Open the application at:
 
-To create a production build:
+```text
+http://localhost:5173
+```
+
+### Production Build
 
 ```bash
 npm run build
 ```
 
-To run route tests:
+### Run Tests
 
 ```bash
 npm test
 ```
 
-To preview the production build:
+### Preview Production Build
 
 ```bash
 npm run preview
@@ -141,29 +159,33 @@ npm run preview
 
 ## Demo Data and Browser State
 
-College records are stored in `src/data/demoData.ts`. Search, filters, comparison, shortlist and application-related interactions use React state and local browser storage where appropriate.
+College records are stored in `src/data/demoData.ts`. Search, filters, comparison, shortlist, and application-related interactions use React state and local browser storage where appropriate.
 
 The public college catalogue includes five Chennai institutions:
 
-- SRM Institute of Science and Technology, Kattankulathur
-- Rajalakshmi Engineering College, Thandalam
-- Agni College of Technology, Thalambur
-- Saveetha Engineering College, Thandalam
-- Rajalakshmi Institute of Technology, Kuthambakkam
+1. SRM Institute of Science and Technology, Kattankulathur
+2. Rajalakshmi Engineering College, Thandalam
+3. Agni College of Technology, Thalambur
+4. Saveetha Engineering College, Thandalam
+5. Rajalakshmi Institute of Technology, Kuthambakkam
 
-Official website links are stored with each college record. College fees and placement figures are shown as “Not available” when a current official source could not verify them.
+Official website links are stored with each college record. College fees and placement figures are shown as "Not available" when a current official source could not verify them.
 
-Login, registration and password reset screens demonstrate validation and success states. They do not authenticate users.
+Login, registration, and password reset screens demonstrate validation and success states. They do not authenticate users.
 
 The AI counsellor uses local predefined responses and a visual recording demonstration. It does not request microphone permission or call an external AI service.
 
 ## Prototype Status
 
-The public website, student portal, college portal and admin portal are implemented as frontend prototypes. Existing pages support local navigation, forms, filters, tables, dialogs, status changes and demo confirmations.
+The public website, student portal, college portal, and admin portal are implemented as frontend prototypes.
+
+Existing pages support local navigation, forms, filters, tables, dialogs, status changes, and demo confirmations.
 
 The Axios client is configured for future use, but no real application API is currently required or connected.
 
 ## Pending Integration
+
+The following features will be integrated in future development:
 
 - Spring Boot backend
 - MySQL database
@@ -171,14 +193,32 @@ The Axios client is configured for future use, but no real application API is cu
 - Password reset email service
 - Real AI counselling and recommendation service
 - Real speech recording and speech recognition
-- Verified college, course, fee and placement data
+- Verified college, course, fee, and placement data
 
 ## Future Improvements
 
 - Connect authenticated accounts to the backend
-- Store student, college and application records in MySQL
+- Store student, college, and application records in MySQL
 - Replace demo college data with verified data
 - Add real career recommendation and skill assessment services
 - Add server-side search and filtering
 - Add role-based access control
 - Add automated end-to-end UI tests
+
+## Project Branding
+
+**Project Name:** Student One Stop
+
+**Tagline:** Learn • Discover • Achieve
+
+**Project Type:** AI-powered Student Skill Matching and College Discovery Platform
+
+**Frontend:** React + TypeScript + Vite
+
+**Backend (Planned):** Java + Spring Boot
+
+**Database (Planned):** MySQL
+
+---
+
+*Student One Stop – Helping students learn, discover opportunities, and achieve their goals.*
